@@ -1,4 +1,4 @@
-const C="mdhc-886327ad39";
+const C="mdhc-bae9147fe8";
 const BASE=["./","index.html","livre.enc","manifest.webmanifest","icone-180.png","icone-192.png","icone-512.png"];
 self.addEventListener("install",e=>{ self.skipWaiting(); e.waitUntil(caches.open(C).then(c=>c.addAll(BASE)).catch(()=>{})); });
 self.addEventListener("activate",e=>{ e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==C).map(k=>caches.delete(k)))).then(()=>self.clients.claim())); });
